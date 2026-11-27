@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>CYBER ORBIT 3D // WebGL Arena</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+  <link rel="stylesheet" href="css/touch.css" />
+  <!-- PeerJS für Online-Multiplayer auf GitHub Pages -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <!-- Import Map für Three.js -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvasContainer"></div>
+
+  <!-- In-Game HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-bar">
+      <div class="hud-pill">HP: <span id="hudHp">100</span></div>
+      <div class="hud-pill">PUNKTE: <span id="hudScore">0</span></div>
+      <div class="hud-pill">WAFFE: <span id="hudWeapon">Pulsar</span></div>
+      <button id="btnBackMenu" class="hud-btn">MENÜ</button>
+    </div>
+    <div id="roomDisplay" class="room-tag hidden"></div>
+  </div>
+
+  <!-- iPad Multi-Touch Steuerung -->
+  <div id="touchLayer" class="hidden">
+    <div id="leftPad" class="touch-pad"><div id="leftNub" class="touch-nub"></div></div>
+    <div id="rightPad" class="touch-pad"><div id="rightNub" class="touch-nub"></div></div>
+    <button id="touchDash" class="touch-action dash">BOOST</button>
+    <button id="touchSwap" class="touch-action swap">WAFFE</button>
+  </div>
+
+  <!-- Hauptmenü -->
+  <div id="menuOverlay" class="overlay">
+    <div class="menu-card">
+      <h1>CYBER ORBIT 3D</h1>
+      <p class="tagline">iPad Touch & Tastatur • 3D WebGL • Online P2P</p>
+
+      <div class="field-row">
+        <label for="nameInput">Pilotenname:</label>
+        <input type="text" id="nameInput" maxlength="14" value="NovaPilot" />
+      </div>
+
+      <div class="grid-two">
+        <div>
+          <h3>🚀 3D-Skin wählen</h3>
+          <div id="skinGrid" class="option-grid"></div>
+        </div>
+        <div>
+          <h3>⚡ Energie-Waffe</h3>
+          <div id="weaponGrid" class="option-grid"></div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button id="btnSolo" class="btn-primary">🤖 SOLO VS. 3D-BOTS</button>
+        <button id="btnHost" class="btn-secondary">🌐 RAUM HOSTEN</button>
+      </div>
+
+      <div class="join-row">
+        <input type="text" id="roomCodeInput" placeholder="Raum-ID einfügen..." />
+        <button id="btnJoin" class="btn-secondary">BEITRETEN</button>
+      </div>
+      <div id="statusMsg" class="status-msg">Bereit zum Start.</div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 17, 0.82);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 30;
+  padding: 16px;
+}
+
+.menu-card {
+  background: #0d1326;
+  border: 2px solid #00f0ff;
+  box-shadow: 0 0 35px rgba(0, 240, 255, 0.25);
+  border-radius: 16px;
+  padding: 22px;
+  max-width: 760px;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+h1 {
+  font-size: 28px;
+  letter-spacing: 2px;
+  color: #00f0ff;
+  text-align: center;
+}
+
+.tagline {
+  text-align: center;
+  color: #8fa4c8;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.field-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+input {
+  flex: 1;
+  background: #162040;
+  border: 1px solid #2e4278;
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.grid-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 620px) {
+  .grid-two { grid-template-columns: 1fr; }
+}
+
+h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+  color: #b8c9ea;
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.opt-card {
+  background: #141d3b;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.opt-card.active {
+  border-color: #00f0ff;
+  background: #1b2952;
+}
+
+.opt-title { font-weight: bold; font-size: 14px; }
+.opt-sub { font-size: 11px; color: #9ab0d6; margin-top: 3px; }
+
+.btn-row, .join-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+button {
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 8px;
+  border: none;
+  padding: 12px 16px;
+  font-size: 14px;
+}
+
+.btn-primary {
+  flex: 1;
+  background: linear-gradient(90deg, #00f0ff, #0077ff);
+  color: #040814;
+}
+
+.btn-secondary {
+  flex: 1;
+  background: #1e2c56;
+  color: #fff;
+  border: 1px solid #3c569e;
+}
+
+.status-msg {
+  text-align: center;
+  font-size: 13px;
+  color: #00f0ff;
+  margin-top: 6px;
+}
